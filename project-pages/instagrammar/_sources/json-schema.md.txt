@@ -1,0 +1,75 @@
+# JSON Schema support
+
+```python
+compiled = compiler.compile_schema(schema)
+```
+
+The guiding contract is **soundness by over-approximation**: a constraint is
+either enforced exactly or relaxed. With the exceptions listed under
+[Divergences](#divergences), the grammar never rejects output that conforms to
+the supported reading of the schema. Unsupported keywords are silently
+ignored, never an error.
+
+## Supported keywords
+
+| Keyword | Support |
+|---|---|
+| `type` | `object`, `array`, `string`, `number`, `integer`, `boolean`, `null`; a list means a union of those types. Absent `type` with `properties`/`required` present is treated as `object`, otherwise any JSON value. |
+| `properties` | Exact key literals; values compiled recursively. Known keys cannot repeat. Properties may appear in **any order**. |
+| `required` | Enforced (`}` is only admitted once every required key has appeared) for objects with $\le 8$ properties; above that, types are still enforced but required-ness is not. |
+| `additionalProperties` | `false` (no extra keys), `true`/absent (any extra keys), or a schema (extra values typed). Extra keys use a complement terminal, so a known key cannot sneak in through the catch-all. |
+| `patternProperties` | Partial: enables extra keys and types their **values**; the key **patterns themselves are not enforced** (any unknown key matches). |
+| `enum` / `const` | Each value admitted as its exact compact JSON serialization (`json.dumps` with `,`/`:` separators); see Divergences. Sibling keywords are ignored. |
+| `items` (single schema) | Applied to every element. The tuple form `items: [...]` is not supported (falls back to any value); `prefixItems` is ignored. |
+| `minItems` / `maxItems` | Both enforced exactly when `maxItems` $\le 20$. Otherwise `minItems` is enforced and `maxItems` is not (more items may be admitted, never fewer). |
+| `$defs` / `definitions` / `$ref` | Refs of the form `#/$defs/<name>` / `#/definitions/<name>`, resolved from the **root** schema only. Sibling keywords beside `$ref` are merged in. Recursive refs are cycle-broken to any-value. Other ref forms (remote URLs, `#/properties/...`) fall back to any-value. |
+| `anyOf` / `oneOf` | Union of the alternatives (`oneOf` is treated as `anyOf`; exclusivity is not enforced). |
+| `allOf` | Naive merge: `properties` merged, `required` unioned, other keys last-writer-wins. |
+| `pattern` (strings) | Compiled to a DFA over the string content. This regex compiler is **richer than `compile_regex`**: groups, alternation, `\d \w \s \D \W`, classes, `{n,m}` all supported. Limits: repetition counts $\le 50$/$100$, DFA $\le 500$ states, no lookaround/word-boundaries/backrefs; `^`/`$` are stripped (the pattern applies to the whole string). On any unsupported construct the pattern is **silently dropped** and a generic string is admitted. |
+| `minLength` / `maxLength` | Character-counting DFA (escape sequences count as one character), enforced while the effective maximum is $\le 256$; beyond that the bounds are silently dropped. |
+
+## Ignored keywords
+
+Numeric range constraints (`minimum`, `maximum`, `exclusiveMinimum`,
+`exclusiveMaximum`, `multipleOf`), `format`, `prefixItems`, `not`,
+`if`/`then`/`else`, `contains`, `uniqueItems`, `propertyNames`,
+`minProperties`/`maxProperties`, `dependentRequired`/`dependencies`,
+`unevaluated*`, `default`, and OpenAPI's `nullable`. All are ignored without
+error; the corresponding value is admitted unconstrained (over-approximation).
+
+`integer` and `number` are enforced lexically: `integer` is
+`0 | -?[1-9][0-9]*` (no leading zeros, no `-0`, no exponent form); `number`
+additionally admits a fraction and exponent.
+
+## Output shape
+
+- **Whitespace**: `[ \t\n\r]*` is allowed between JSON tokens (after `{`,
+  around `:` and `,`, inside arrays), but **not** before the first or after
+  the last token of the document.
+- **Property order**: free; required and optional keys interleave arbitrarily.
+- **Key uniqueness**: enforced for schema-declared keys; *unknown* keys
+  (under `additionalProperties`/`patternProperties`) may repeat.
+- **Strings**: JSON escapes `\" \\ \/ \b \f \n \r \t` and `\uXXXX` (4 hex
+  digits, surrogate pairing not validated); raw control characters excluded;
+  bytes $\ge$ 0x80 admitted without UTF-8 well-formedness validation.
+
+## Divergences
+
+Known departures from strict JSON Schema / other engines, in the
+more-restrictive direction:
+
+- `enum`/`const` values are admitted **only** in compact serialization: no
+  internal whitespace, and object keys in their original order.
+- Property names containing `"`, `\`, or control characters produce a key
+  terminal that can never match (declare such keys via
+  `additionalProperties` instead).
+
+And in the more-permissive direction (over-approximations, summarized from
+the table above): `oneOf` exclusivity, `patternProperties` key patterns,
+numeric ranges, `required` above 8 properties, `maxItems` above 20, dropped
+`pattern`/length constraints, and duplicate unknown keys.
+
+For a tighter grammar, prefer bounded schemas: `additionalProperties: false`,
+enums for closed vocabularies, and `maxItems` $\le 20$. These compile to exact
+constraints (and also keep greedy decoding from rambling; see the quickstart
+notebook).

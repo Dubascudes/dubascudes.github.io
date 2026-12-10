@@ -147,6 +147,11 @@ ninja.data = [{
           description: "Grammar-forced decoding for translating natural language to temporal logic using LLMs.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/grammar-forced/";
+            },},{id: "projects-instagrammar",
+          title: 'InstaGrammar',
+          description: "A grammar-constrained decoding engine that precomputes every token bitmask offline, reducing online masking to a hash-table lookup.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/instagrammar/";
             },},{id: "projects-nl-to-ltl-benchmark-suite",
           title: 'NL-to-LTL Benchmark Suite',
           description: "A benchmark dataset and evaluation suite for verifiable natural language to linear temporal logic translation.",

@@ -1,0 +1,55 @@
+# What each compile phase buys
+
+The lexer-parser compiler runs a four-stage pipeline. By default (`phases=4`)
+all stages run and the matcher serves complete masks by pure retrieval. The
+`phases` parameter stops compilation early:
+
+```python
+compiled = compiler.compile_schema(schema, phases=2)   # also compile_ebnf / compile_regex
+```
+
+Partial compiles exist to make the online-cost ladder *measurable*: each
+phase deletes one term from the per-token cost. They are served by the
+pure-Python `LexerParserMatcher` (the C `CLPMatcher` requires `phases >= 3`
+and raises otherwise). Production use should always take the default.
+Section "What the compile phases buy" in `examples/quickstart.ipynb` runs
+this ladder end to end.
+
+Notation: $B$ = bitmask bytes = $\lceil |V| / 8 \rceil$, $C$ = live
+configurations (1 to 3 for deterministic grammars), $U$ = unique
+(state, signature) pairs across configs, $T$ = valid-next-terminal count,
+$D$ = stack depth.
+
+| After phase | New offline artifact | Online fill becomes | Fill cost | Mask guarantee |
+|---|---|---|---|---|
+| 1: terminal bitmasks | per-(terminal, DFA-state) token masks | scan configs for valid terminals, OR one advance mask per terminal | $O(C \cdot D + T \cdot B)$ | sound, incomplete |
+| 2: stack signatures | signature classes + push DFA; valid-terminal sets per (state, $\sigma$) | *(enabling stage with no fill of its own; replaces stack walks with $O(1)$ signature maintenance, making phase 3's table indexable)* | n/a | n/a |
+| 3: merged masks | one pre-ORed mask per (state, signature) | one lookup + OR per **unique** (state, sig) pair | $O(U \cdot B)$ | sound, incomplete |
+| 4: trace-signature table | complete masks (boundary-spanning tokens) tabulated by lex-trace signature | pure retrieval keyed on the exact state; ONE C call warm and cold (warm = cache memcpy; cold = in-C row ORs, then cached) | $O(B)$ warm; $O(\text{rows} \cdot B)$ first visit | **sound and complete** |
+
+Reading the ladder:
+
+- **Phase 1 $\to$ 2/3** removes the *context-dependence* term. With only
+  phase 1, determining which terminals are valid is a stack-dependent question
+  answered online, the same work other engines do per token. Signatures turn
+  it into a table index maintained in $O(1)$ per push/pop, and the merged
+  table removes the $T$-way OR.
+- **Phase 3 $\to$ 4** removes the *completeness* term. The phase-3 mask omits
+  BPE tokens that span a lexer-terminal boundary (e.g. `{"`); serving a
+  complete mask at that level requires online boundary simulation. Phase 4
+  tabulates exactly that, which is why the serving path
+  (`fill_next_token_bitmask_complete_cached`, used by the vLLM backend) is
+  retrieval-only.
+- What remains after phase 4 is irreducible bookkeeping: `accept_token`'s
+  $O(\text{token bytes} \cdot C)$ stepping, the $O(C)$ frontier scan per
+  fill, and the $O(B)$ mask write. TTFM and table memory grow monotonically
+  with each phase; the ladder makes the InstaGrammar trade explicit, a flat
+  microsecond-scale TBM bought with higher TTFM.
+
+**Why this knob is LP-only.** The byte-level fallback engine
+(`SignatureCompiler`) runs the analogous stages, but its phases 2+3 are fused
+inside a single C-accelerated computation and its matcher cannot operate
+without the full table; a partial-compile option there would either be
+unusable or require splitting validated native code. The phase ladder is
+therefore exposed only where it is real and measurable: the lexer-parser
+pipeline.

@@ -1,0 +1,124 @@
+# The online matcher
+
+The matcher is the online half of InstaGrammar: it tracks the parser state
+token by token and serves the next-token bitmask at each step. One matcher
+instance tracks one sequence.
+
+```python
+from instagrammar import LexerParserCompiler, CLPMatcher
+
+compiled = LexerParserCompiler(tokenizer).compile_ebnf(grammar)
+matcher = CLPMatcher(compiled)
+```
+
+`CLPMatcher` is the C-accelerated implementation and requires `lp_matcher.so`
+(built by `make`); constructing one without it raises
+`RuntimeError("lp_matcher.so not available")`. A pure-Python reference with the
+same semantics exists as `instagrammar.lexer_parser.matcher.LexerParserMatcher`
+(roughly $50\times$ slower; useful for debugging).
+
+## Bitmask format
+
+All fill methods return a bitmask over the vocabulary as a buffer of
+`(vocab_size + 7) // 8` bytes, little-endian: **bit `t % 8` of byte `t // 8` is
+set iff token `t` is a valid next token.** Convert to a boolean array with:
+
+```python
+bits = np.unpackbits(np.frombuffer(bytes(mask), dtype=np.uint8),
+                     bitorder="little")[:vocab_size].astype(bool)
+```
+
+Fill methods return the matcher's *internal* buffer, which is overwritten by
+the next fill call; copy it (`bytes(mask)`) if you need a stable snapshot.
+
+## Two validity questions
+
+The API distinguishes two different questions, and confusing them is the most
+common usage error:
+
+- **Prefix validity** (`accept_token`, and what the masks encode): is the
+  string so far still a valid *prefix* of some sentence in the grammar?
+  `"(1+2"` is a valid prefix of `"(1+2)"`, so every token of it is accepted.
+- **Completeness** (`is_terminated()`): is the string consumed so far a
+  *complete* sentence? `is_terminated()` means "currently at an accept state";
+  for `"(1+2"` it is `False`.
+
+During generation every intermediate state is an incomplete prefix, so the
+masks must (and do) admit incomplete continuations. To validate a string as a
+*final* output, feed all its tokens and then check `is_terminated()`.
+
+**EOS handling** follows from this: tokens whose vocabulary bytes are empty
+(the EOS token) are only admitted when the matcher is at an accept state. In a
+decoding loop this means the model can only emit EOS once the output is a
+complete sentence: no truncated outputs, no unconstrained tail.
+
+## Filling masks
+
+| Method | Guarantee | Cost |
+|---|---|---|
+| `fill_next_token_bitmask()` | sound but **incomplete** | fastest |
+| `fill_next_token_bitmask_complete()` | sound and complete | slower |
+| `fill_next_token_bitmask_complete_cached()` | sound and complete | single-digit $\mu\text{s}$ when warm |
+
+- The **fast mask** ORs per-terminal advance masks. It never admits an invalid
+  token, but it *omits* BPE tokens that span a lexer-terminal boundary (e.g.
+  `{"` or `":`). Using it for decoding forces fragmented tokenizations.
+- The **complete mask** admits exactly the set of tokens `accept_token` would
+  accept, equivalent to xGrammar/llguidance behavior. Use this for decoding.
+- The **cached complete mask** is the recommended default. With the compiled
+  trace-signature table it is served by pure retrieval keyed on the exact
+  matcher state (warm fills are one C snapshot call plus a dict hit;
+  `matcher.last_hit` reports whether the last fill was a cache hit).
+
+`step_token(token_id)` combines a complete fill and an accept in one C call
+and returns `(mask_view, ok)`.
+
+Where these guarantees come from, and what masking costs when parts of
+the compilation pipeline are skipped, is laid out in
+[compile-phases.md](compile-phases.md).
+
+## Advancing and inspecting
+
+- `accept_token(token_id) -> bool`: advance by one token; returns `False`
+  (state unchanged) if the token is not a valid prefix continuation. Cost is
+  $\mathcal{O}(|\text{token bytes}|)$.
+- `is_terminated() -> bool`: currently at an accept state (see above).
+- `reset()`: return to the initial state without recompiling or reallocating
+  grammar data.
+- `truncated() -> bool`: `True` if a fixed-capacity internal buffer
+  overflowed (a pathological config explosion). The state is then unreliable
+  and fills raise / must not be trusted; the flag is sticky until `reset()`.
+
+## Snapshot and restore
+
+```python
+snap = matcher.snapshot()     # bytes: the exact online state (configs + mid-terminal position)
+matcher.accept_token(t)       # ... explore ...
+matcher.restore(snap)         # back to the snapshotted state
+```
+
+This is the building block for speculative decoding (verify a draft, roll
+back on mismatch) and for search over continuations. `snapshot()` serializes
+only the online state, not the grammar, so it is cheap relative to
+recompilation.
+
+## Sharing state across matchers
+
+Per-matcher construction from a compiled grammar copies the grammar tables
+into C (roughly 100 ms on large schemas). Two mechanisms amortize this when
+serving many sequences of the same grammar:
+
+- **Template cloning**: `CLPMatcher(compiled, template=proto)` clones an
+  existing matcher in a few $\mu\text{s}$, sharing its read-only grammar
+  arrays. The clone keeps a Python reference to the template, so the shared
+  grammar data stays alive for as long as any clone does.
+- **Shared mask cache**: pass the same `mask_cache` dict to every matcher of
+  one compiled grammar so warm states (string interiors, number interiors) are
+  computed once per grammar rather than once per sequence. With the
+  trace-signature table attached the retrieval table itself plays this role.
+
+A matcher instance is **not** thread-safe: it tracks one sequence, and
+concurrent calls on the same instance race on its internal buffers. Use one
+matcher per sequence; sharing a compiled grammar, a template, or a mask cache
+across threads is how the vLLM backend runs (see
+`integrations/vllm/backend_instagrammar.py`).
