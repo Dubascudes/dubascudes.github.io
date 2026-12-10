@@ -1,0 +1,77 @@
+# EBNF dialect
+
+```python
+compiled = compiler.compile_ebnf(grammar_text)
+```
+
+The same dialect is accepted by both engines (the lexer-parser front-end
+delegates parsing to the shared EBNF parser). Sample grammars live in
+`grammars/*.ebnf`.
+
+## Rules
+
+- One rule per line: `name ::= body`. The separator is `::=` (not `=`).
+- The start rule must be named **`root`**; a grammar without one raises
+  `ValueError("grammar must define a 'root' rule")`.
+- Rule names: `[A-Za-z_][A-Za-z0-9_]*`. If the same name is defined twice, the
+  last definition wins.
+- Lines starting with `#` are comments. There is no end-of-line comment form.
+- Rule bodies cannot continue onto the next line; a continuation line is not
+  attached to the previous rule.
+
+## Constructs
+
+| Construct | Example | Notes |
+|---|---|---|
+| Alternation | `a \| b \| c` | at top level and inside groups; an empty alternative means $\varepsilon$ (`"a" \|` matches `"a"` or nothing) |
+| Grouping | `("a" \| "b") c` | nestable |
+| Quantifiers | `x*` `x+` `x?` | apply to literals, classes, groups, and rule references |
+| Bounded repetition | `x{3}` `x{2,4}` `x{2,}` | exact / range / unbounded-from |
+| String literals | `"if"` or `'if'` | matched byte-by-byte (UTF-8) |
+| Literal escapes | `\n \t \r \\ \" \' \xHH` | any *other* `\c` is the bare character `c`, so `"\d"` is the letter `d`, not a digit class |
+| Character classes | `[a-z0-9_]` | ranges supported; `\xHH` endpoints allowed |
+| Negated classes | `[^"\\]` | complemented over the full 0-255 byte range |
+| Rule references | `expr` | bare identifier, quantifiable |
+
+Regex-style class shorthands (`\d`, `\w`, `\s`) are **not** part of the
+dialect: write `[0-9]`, `[a-zA-Z0-9_]`, `[ \n\t]` explicitly. A bare `.` is
+not an any-character operator (quote it, `"."`, for a literal dot).
+
+## Semantics
+
+- **No implicit whitespace.** Whitespace between grammar items is layout only;
+  the accepted language contains exactly the bytes the grammar spells out. To
+  allow whitespace in the output, write it into the grammar
+  (`ws ::= [ \n\t]*` threaded explicitly, as in `grammars/json.ebnf`).
+- **Byte-level matching.** Literals are UTF-8 encoded and matched
+  byte-by-byte, so multi-byte characters in literals work. Character classes,
+  however, are *byte* sets; non-ASCII characters inside `[...]` do not do
+  what you want, so put multi-byte characters in literals instead.
+- **Case-sensitive.** There is no case-insensitivity flag.
+- The compiler automatically left-factors rules and classifies each rule as
+  regular (inlined into lexer DFAs) or structural (parser PDA call site).
+  Both are language-preserving and invisible to the grammar author.
+
+## Errors
+
+- A missing `root` rule raises `ValueError`.
+- Referencing an undefined rule raises
+  `ValueError: unknown rule reference: <name>`.
+- **Left recursion** (direct, indirect, or hidden via nullable prefixes)
+  raises a `ValueError` telling you to eliminate it, e.g. rewrite
+  `expr ::= expr OP x` as `expr ::= x (OP x)*`. Right recursion is fine.
+
+## Sharp edges
+
+Current limitations of the grammar *parser* (not the engine) to be aware of:
+
+- **Unrecognized syntax is silently skipped, not rejected.** A stray `;`, `.`,
+  `=`-only line, or other unsupported token is dropped without an error, so a
+  typo can silently change the language. If a grammar behaves unexpectedly,
+  check it against the table above.
+- An escaped quote inside a literal (`"\""`) confuses alternation splitting on
+  that line; a following `\|` alternative may be swallowed. Prefer putting
+  `"` in a character class (`["]`) when the rule also uses `|`.
+- A `)` inside a character class within a parenthesized group mis-terminates
+  the group. Avoid `[)]` inside groups (use it at top level, or escape
+  differently).

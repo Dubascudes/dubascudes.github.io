@@ -1,0 +1,42 @@
+# API reference
+
+The public API is two classes: {py:class}`~instagrammar.LexerParserCompiler`
+(offline compilation, all three grammar sources) and
+{py:class}`~instagrammar.CLPMatcher` (online masking). The byte-level fallback
+engine (`SignatureCompiler` / `SignatureMatcher`) is only needed for
+left-recursive grammars.
+
+## Compilation
+
+```{eval-rst}
+.. autoclass:: instagrammar.LexerParserCompiler
+   :members: compile_ebnf, compile_schema, compile_regex
+
+.. autoclass:: instagrammar.CompiledLexerParser
+```
+
+## Online matching
+
+```{eval-rst}
+.. autoclass:: instagrammar.CLPMatcher
+   :members: fill_next_token_bitmask_complete_cached,
+             fill_next_token_bitmask_complete,
+             fill_next_token_bitmask,
+             accept_token,
+             is_terminated,
+             reset,
+             snapshot,
+             restore
+```
+
+The remaining `CLPMatcher` methods (`fill_row_into`, `fill_slot`,
+`state_key`, and so on) are internal plumbing for the batched vLLM fill path; see
+[the matcher guide](matcher.md) for which fill variant to use when.
+
+## Fallback engine
+
+```{eval-rst}
+.. autoclass:: instagrammar.SignatureCompiler
+
+.. autoclass:: instagrammar.SignatureMatcher
+```

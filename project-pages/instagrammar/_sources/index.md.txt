@@ -1,0 +1,112 @@
+# InstaGrammar
+
+InstaGrammar is a grammar-constrained decoding engine that precomputes every
+token bitmask offline, including the masks for context-dependent tokens that
+other engines recompute at every generation step.
+
+Existing engines (xGrammar, Outlines, llguidance, SynCode) precompute masks
+only for context-*independent* tokens; any token whose validity depends on the
+live parser stack must be checked by simulation at each step, and that
+per-step simulation dominates the runtime cost of constrained generation.
+InstaGrammar identifies a finite set of stack-equivalence classes, called
+*signatures*, over which the token mask is constant, and tabulates one mask
+per pair $(q, \kappa)$ of parser state and stack signature. Online masking
+then reduces to a hash-table lookup plus a bitwise OR: typical mask retrieval
+takes single-digit microseconds regardless of nesting depth, and the resulting
+masks agree byte-for-byte with xGrammar on every token.
+
+Complete offline precomputation is only applicable to grammars that are at
+most context-free: regular and context-free constraints compile to the mask
+table, while constraints beyond context-free power cannot be expressed as a
+pushdown automaton at all and are outside the scope of this form of
+constrained decoding. Within that class, two further stipulations apply.
+First, masks are compiled against a fixed grammar and tokenizer vocabulary;
+changing either means recompiling. Second, while the signature set is
+provably finite for every context-free grammar, it is not small for every
+grammar: the signature count
+grows with how deeply pop decisions depend on the stack, and grammars with
+deep chains of stack-dependent pops can make the precomputed table
+impractically large. Grammars whose stack behavior is close to visibly
+pushdown, which includes JSON and the EBNF grammars that arise in practice,
+compile to a handful of signatures and are the intended domain.
+
+## Installation
+
+Requires Python 3.10+. Prebuilt wheels bundle the C accelerators, so no
+compiler is needed:
+
+```bash
+pip install instagrammar
+```
+
+Installing from source compiles the C libraries automatically during the
+install (requires a C compiler with OpenMP; on macOS, `brew install libomp`
+first):
+
+```bash
+git clone https://github.com/Dubascudes/InstaGrammar
+cd InstaGrammar
+pip install .
+```
+
+If compilation fails the install still succeeds, and the engine silently
+falls back to a Python implementation that is correct but roughly $50\times$
+slower (`CLPMatcher` requires the C matcher and raises without it). For
+development, use an editable install plus `make`, which rebuilds the three
+libraries in place with `-march=native`:
+
+```bash
+pip install -e . && make
+```
+
+## Quick start
+
+```python
+from transformers import AutoTokenizer
+from instagrammar import LexerParserCompiler, CLPMatcher
+
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B")
+compiler = LexerParserCompiler(tokenizer)
+
+compiled = compiler.compile_ebnf(r"""
+root ::= expr
+expr ::= term (("+" | "-") term)*
+term ::= atom | "(" expr ")"
+atom ::= [0-9]+
+""")
+
+matcher = CLPMatcher(compiled)
+
+# At each generation step:
+mask = matcher.fill_next_token_bitmask_complete_cached()   # bit t = token t is valid
+# ... apply mask to logits, sample token_id, then:
+matcher.accept_token(token_id)
+```
+
+See the [matcher guide](matcher.md) for mask semantics and the full online
+API, and the [GitHub repository](https://github.com/Dubascudes/InstaGrammar)
+for vLLM integration and an executed end-to-end notebook.
+
+```{toctree}
+:maxdepth: 1
+:caption: Grammar sources
+
+ebnf
+json-schema
+regex
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Using the engine
+
+matcher
+compile-phases
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Reference
+
+api
+```

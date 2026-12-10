@@ -1,0 +1,48 @@
+# Regular expression support
+
+```python
+compiled = compiler.compile_regex(r"[0-9]{3}-[0-9]{2}-[0-9]{4}")
+```
+
+`compile_regex` converts the pattern to an EBNF grammar and runs the standard
+`compile_ebnf` pipeline (see [ebnf.md](ebnf.md)); the regex arm is a
+front-end, not a separate engine. The generated grammar matches the **entire**
+output: generation is anchored at both ends regardless of whether the pattern
+writes `^`/`$`.
+
+## Supported syntax
+
+| Construct | Meaning |
+|---|---|
+| `[...]` character class | passed through to the EBNF character-class syntax (ranges like `0-9a-fA-F`, negation `[^...]`) |
+| `x{n}` / `x{n,m}` / `x{n,}` / `x{,m}` | bounded/unbounded repetition (expanded to required + optional copies) |
+| `x*`, `x+`, `x?` | the usual quantifiers, applicable to classes, escapes, and literals |
+| `\d` | `[0-9]` |
+| `\w` | `[a-zA-Z0-9_]` |
+| `\.` `\+` `\(` etc. | escaped metacharacter as a literal |
+| `.` | any JSON-string character: printable characters except `"` and `\`, bytes $\ge$ 0x80, and JSON escape sequences |
+| literal characters | themselves |
+| `^` / `$` | stripped (matching is implicitly anchored) |
+
+## Not supported
+
+Groups `(...)`, alternation `|`, and bare (unescaped) metacharacters raise
+`NotImplementedError("Complex regex: ...")` at compile time: the conversion
+never silently approximates a pattern.
+
+Note this applies to `compile_regex` (a whole-output constraint). The
+`pattern` keyword *inside a JSON Schema* uses a separate, richer regex
+compiler that does support groups and alternation; see
+[json-schema.md](json-schema.md).
+
+If you need alternation or grouping today, write the pattern as an EBNF
+grammar instead: EBNF supports both, and the compiled result is identical in
+kind.
+
+```python
+# (cat|dog)+  as EBNF:
+compiled = compiler.compile_ebnf(r'''
+root ::= animal+
+animal ::= "cat" | "dog"
+''')
+```

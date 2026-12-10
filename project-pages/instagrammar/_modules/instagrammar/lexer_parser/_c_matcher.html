@@ -1,0 +1,1170 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
+        <link rel="canonical" href="https://example.com/instagrammar/_modules/instagrammar/lexer_parser/_c_matcher.html">
+        <link rel="prefetch" href="../../../_static/IGShowcase_Border.png" as="image">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>instagrammar.lexer_parser._c_matcher - InstaGrammar 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">InstaGrammar 0.1.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../../_static/IGShowcase_Border.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">InstaGrammar 0.1.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Grammar sources</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../ebnf.html">EBNF dialect</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../json-schema.html">JSON Schema support</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../regex.html">Regular expression support</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Using the engine</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../matcher.html">The online matcher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../compile-phases.html">What each compile phase buys</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for instagrammar.lexer_parser._c_matcher</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">ctypes wrapper for lp_matcher.c — C-accelerated online matcher.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.compiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompiledLexerParser</span>
+
+<span class="n">_lib</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_available</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">_lib</span><span class="p">,</span> <span class="n">_available</span>
+    <span class="n">so_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">&#39;lp_matcher.so&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">so_path</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_lib</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CDLL</span><span class="p">(</span><span class="n">so_path</span><span class="p">)</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_create</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_clone</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_clone</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_free</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_free</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_token</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_token</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="c1"># Complete (boundary-spanning) mask: sound AND complete, matches</span>
+        <span class="c1"># accept_token / xGrammar. See lp_matcher_fill_bitmask_complete in C.</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask_complete</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask_complete</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token_complete</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token_complete</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_is_accepting</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_is_accepting</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_truncated</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_truncated</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_state_key</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_state_key</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_key</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_key</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row_insert</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row_insert</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_rows_batch</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_rows_batch</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>   <span class="c1"># handles</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>    <span class="c1"># indices</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                      <span class="c1"># n</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># base</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                      <span class="c1"># row_bytes</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)]</span>    <span class="c1"># status_out</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slot</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slot</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slots_batch</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slots_batch</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>   <span class="c1"># handles</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                      <span class="c1"># n</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">)]</span>    <span class="c1"># slots_out</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_insert_row_slot</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_insert_row_slot</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_row</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_row</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_count</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_count</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_snapshot</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_snapshot</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_restore</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_restore</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_batch</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_batch</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>    <span class="c1"># matcher handles</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>     <span class="c1"># out_bytes</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>         <span class="c1"># B, bm_bytes</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_batch</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_batch</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span>    <span class="c1"># matcher handles</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span>       <span class="c1"># token_ids</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>                        <span class="c1"># B</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_config_count</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_config_count</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_reset</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_reset</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+
+        <span class="c1"># Offline bitmask computation</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_compute_terminal_bitmasks</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_compute_terminal_bitmasks</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span>      <span class="c1"># dfa_trans</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># dfa_accept</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># dfa_alive (accept reachable)</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                       <span class="c1"># n_dfa_states</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># vocab_bytes</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span>      <span class="c1"># vocab_offsets</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                       <span class="c1"># vocab_size</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>                       <span class="c1"># bitmask_bytes</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># advance_masks (out)</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>    <span class="c1"># complete_masks (out)</span>
+        <span class="p">]</span>
+
+        <span class="c1"># Phase-4 trace-retrieval table (C-side cold-fill assembly). The</span>
+        <span class="c1"># table BORROWS the TraceRetrieval&#39;s numpy arrays — the Python side</span>
+        <span class="c1"># must keep them alive for the handle&#39;s lifetime. Guarded so a stale</span>
+        <span class="c1"># lp_matcher.so without these symbols still loads (callers check</span>
+        <span class="c1"># hasattr and fall back to the Python assembly).</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_bind_trace</span><span class="p">(</span><span class="n">_lib</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="n">_available</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bind_trace</span><span class="p">(</span><span class="n">lib</span><span class="p">):</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_trace_create</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_trace_create</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>            <span class="c1"># nq, n_states</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span>            <span class="c1"># n_sig, bm_bytes</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint64</span><span class="p">),</span>       <span class="c1"># resp_ptrs</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>   <span class="c1"># n_bq, b_qidx</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>        <span class="c1"># B</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>   <span class="c1"># accept_qi, eos_row</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>   <span class="c1"># n_terms, mid_off</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>        <span class="c1"># mid_slot</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>   <span class="c1"># n_mid, mid_base</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>        <span class="c1"># ql_off</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>        <span class="c1"># ql_qi</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">),</span>        <span class="c1"># ql_row</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span>   <span class="c1"># n_uniq, U</span>
+    <span class="p">]</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_trace_free</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_trace_free</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">]</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_matcher_fill_trace</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span>
+    <span class="n">lib</span><span class="o">.</span><span class="n">lp_matcher_fill_trace</span><span class="o">.</span><span class="n">argtypes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">,</span>
+        <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">]</span>
+
+
+<span class="n">_load</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_p_int</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">arr</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_p_u8</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">arr</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_flatten_grammar</span><span class="p">(</span><span class="n">compiled</span><span class="p">:</span> <span class="n">CompiledLexerParser</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Flatten a compiled grammar into the numpy arrays lp_matcher_create needs.</span>
+
+<span class="sd">    This is the GIL-bound work (~10ms on a 150k vocab: b&#39;&#39;.join of every token&#39;s</span>
+<span class="sd">    bytes + numpy building) that previously ran on EVERY CLPMatcher construction.</span>
+<span class="sd">    It is a pure function of the compiled grammar, so we compute it once and</span>
+<span class="sd">    cache it on the compiled object (see CLPMatcher.__init__); per-request</span>
+<span class="sd">    matchers then only do the C-side create, which releases the GIL and so</span>
+<span class="sd">    parallelizes across concurrent requests instead of serializing on it.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+    <span class="n">ts</span> <span class="o">=</span> <span class="n">compiled</span><span class="o">.</span><span class="n">terminal_set</span>
+    <span class="n">pda</span> <span class="o">=</span> <span class="n">compiled</span><span class="o">.</span><span class="n">parser_pda</span>
+    <span class="n">tbm</span> <span class="o">=</span> <span class="n">compiled</span><span class="o">.</span><span class="n">terminal_bitmasks</span>
+    <span class="n">vocab</span> <span class="o">=</span> <span class="n">compiled</span><span class="o">.</span><span class="n">vocab</span>
+    <span class="n">bm_bytes</span> <span class="o">=</span> <span class="n">tbm</span><span class="o">.</span><span class="n">bitmask_bytes</span>
+
+    <span class="n">n_states</span> <span class="o">=</span> <span class="n">pda</span><span class="o">.</span><span class="n">n_states</span>
+    <span class="n">n_terminals</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+
+    <span class="n">by_src</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">pda</span><span class="o">.</span><span class="n">transitions</span><span class="p">:</span>
+        <span class="n">by_src</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">src</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">trans_list</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">trans_start</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">trans_end</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_states</span><span class="p">):</span>
+        <span class="n">trans_start</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">trans_list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">by_src</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="n">trans_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">trans_end</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">trans_list</span><span class="p">)</span>
+    <span class="n">trans_dst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">dst</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trans_list</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">trans_tid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">terminal_id</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trans_list</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">trans_pop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">stack_pop</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trans_list</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">trans_push</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">stack_push</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">trans_list</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">accept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">pda</span><span class="o">.</span><span class="n">accept_states</span><span class="p">:</span>
+        <span class="n">accept</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="n">dfa_n_states</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ts</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">dfa_trans_parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">dfa_offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_terminals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">dfa_accept_parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">dfa_acc_offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_terminals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">off</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">acc_off</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ts</span><span class="p">):</span>
+        <span class="n">dfa_offset</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">off</span>
+        <span class="n">dfa_acc_offset</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">acc_off</span>
+        <span class="n">dfa_trans_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">trans</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+        <span class="n">acc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">accept_states</span><span class="p">:</span>
+            <span class="n">acc</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">dfa_accept_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span>
+        <span class="n">off</span> <span class="o">+=</span> <span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span> <span class="o">*</span> <span class="mi">256</span>
+        <span class="n">acc_off</span> <span class="o">+=</span> <span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span>
+    <span class="n">all_dfa_trans</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dfa_trans_parts</span><span class="p">)</span>
+    <span class="n">all_dfa_accept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">dfa_accept_parts</span><span class="p">)</span>
+
+    <span class="n">adv</span> <span class="o">=</span> <span class="n">tbm</span><span class="o">.</span><span class="n">advance_masks</span>
+    <span class="n">n_mask</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">adv</span><span class="p">)</span>
+    <span class="n">mask_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_mask</span> <span class="o">*</span> <span class="n">bm_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">mask_tid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_mask</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">mask_dfa</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_mask</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">max_dfa</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ts</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">((</span><span class="n">tid</span><span class="p">,</span> <span class="n">ds</span><span class="p">),</span> <span class="n">mask</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">adv</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">mask_tid</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tid</span>
+        <span class="n">mask_dfa</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span>
+        <span class="n">mask_data</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">bm_bytes</span><span class="p">:(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">bm_bytes</span><span class="p">]</span> <span class="o">=</span> \
+            <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+
+    <span class="n">all_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
+    <span class="n">vocab_bytes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">all_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span> <span class="k">if</span> <span class="n">all_bytes</span> \
+        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">vocab_offsets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tb</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+        <span class="n">vocab_offsets</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
+        <span class="n">pos</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tb</span><span class="p">)</span>
+    <span class="n">vocab_offsets</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)]</span> <span class="o">=</span> <span class="n">pos</span>
+    <span class="n">eos_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">bm_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tid</span><span class="p">,</span> <span class="n">tb</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">tb</span><span class="p">:</span>
+            <span class="n">eos_mask</span><span class="p">[</span><span class="n">tid</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">]</span> <span class="o">|=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">tid</span> <span class="o">&amp;</span> <span class="mi">7</span><span class="p">))</span>
+
+    <span class="c1"># Signature push-DFA: flattened into push_table[sig*n_sym + gamma] so the C</span>
+    <span class="c1"># matcher caches kappa ON EACH FRAME (the paper&#39;s abstract stack). PREFER</span>
+    <span class="c1"># the Phase-4 TRACE signatures (the exact Myhill-Nerode quotient over token</span>
+    <span class="c1"># suffixes): then each frame&#39;s kappa is the retrieval index itself and</span>
+    <span class="c1"># lp_matcher_fill_key emits the exact canonical (q, kappa) item set. Falls</span>
+    <span class="c1"># back to the legacy LP Phase-2 signatures (coarser) when no trace table.</span>
+    <span class="n">tr</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">compiled</span><span class="p">,</span> <span class="s1">&#39;trace_retrieval&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">sigs</span> <span class="o">=</span> <span class="n">tr</span><span class="o">.</span><span class="n">sigs</span> <span class="k">if</span> <span class="n">tr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">compiled</span><span class="p">,</span> <span class="s1">&#39;signatures&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">n_stack_symbols</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">pda</span><span class="p">,</span> <span class="s1">&#39;n_stack_symbols&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sigs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sigs</span><span class="p">,</span> <span class="s1">&#39;n_signatures&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">n_stack_symbols</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">n_signatures</span> <span class="o">=</span> <span class="n">sigs</span><span class="o">.</span><span class="n">n_signatures</span>
+        <span class="n">push_table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_signatures</span> <span class="o">*</span> <span class="n">n_stack_symbols</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">g</span><span class="p">),</span> <span class="n">ns</span> <span class="ow">in</span> <span class="n">sigs</span><span class="o">.</span><span class="n">push_dfa</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">n_signatures</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">g</span> <span class="o">&lt;</span> <span class="n">n_stack_symbols</span><span class="p">:</span>
+                <span class="n">push_table</span><span class="p">[</span><span class="n">s</span> <span class="o">*</span> <span class="n">n_stack_symbols</span> <span class="o">+</span> <span class="n">g</span><span class="p">]</span> <span class="o">=</span> <span class="n">ns</span>
+        <span class="c1"># Max stack symbols a single token can pop. A pop happens on a structural</span>
+        <span class="c1"># CLOSE byte (`}` / `]` in JSON), so an upper bound is the max count of</span>
+        <span class="c1"># those bytes in any token. +2 safety margin. The complete-mask cache key</span>
+        <span class="c1"># keeps the top-`multiclose_k` raw stack symbols (exact multi-close) and</span>
+        <span class="c1"># folds the deeper rest to a signature (bounded under recursion).</span>
+        <span class="n">mk</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">tb</span> <span class="ow">in</span> <span class="n">vocab</span><span class="p">:</span>
+            <span class="n">cnt</span> <span class="o">=</span> <span class="n">tb</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mh">0x7d</span><span class="p">)</span> <span class="o">+</span> <span class="n">tb</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mh">0x5d</span><span class="p">)</span>   <span class="c1"># &#39;}&#39; and &#39;]&#39;</span>
+            <span class="k">if</span> <span class="n">cnt</span> <span class="o">&gt;</span> <span class="n">mk</span><span class="p">:</span>
+                <span class="n">mk</span> <span class="o">=</span> <span class="n">cnt</span>
+        <span class="n">multiclose_k</span> <span class="o">=</span> <span class="n">mk</span> <span class="o">+</span> <span class="mi">2</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">n_signatures</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">n_stack_symbols</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">push_table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="n">multiclose_k</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">n_states</span><span class="o">=</span><span class="n">n_states</span><span class="p">,</span> <span class="n">n_terminals</span><span class="o">=</span><span class="n">n_terminals</span><span class="p">,</span> <span class="n">n_trans</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">trans_list</span><span class="p">),</span>
+        <span class="n">trans_dst</span><span class="o">=</span><span class="n">trans_dst</span><span class="p">,</span> <span class="n">trans_tid</span><span class="o">=</span><span class="n">trans_tid</span><span class="p">,</span> <span class="n">trans_pop</span><span class="o">=</span><span class="n">trans_pop</span><span class="p">,</span>
+        <span class="n">trans_push</span><span class="o">=</span><span class="n">trans_push</span><span class="p">,</span> <span class="n">trans_start</span><span class="o">=</span><span class="n">trans_start</span><span class="p">,</span> <span class="n">trans_end</span><span class="o">=</span><span class="n">trans_end</span><span class="p">,</span>
+        <span class="n">accept</span><span class="o">=</span><span class="n">accept</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">pda</span><span class="o">.</span><span class="n">initial_state</span><span class="p">,</span>
+        <span class="n">initial_stack_symbol</span><span class="o">=</span><span class="n">pda</span><span class="o">.</span><span class="n">initial_stack_symbol</span><span class="p">,</span>
+        <span class="n">dfa_n_states</span><span class="o">=</span><span class="n">dfa_n_states</span><span class="p">,</span> <span class="n">all_dfa_trans</span><span class="o">=</span><span class="n">all_dfa_trans</span><span class="p">,</span>
+        <span class="n">dfa_offset</span><span class="o">=</span><span class="n">dfa_offset</span><span class="p">,</span> <span class="n">all_dfa_accept</span><span class="o">=</span><span class="n">all_dfa_accept</span><span class="p">,</span>
+        <span class="n">dfa_acc_offset</span><span class="o">=</span><span class="n">dfa_acc_offset</span><span class="p">,</span> <span class="n">mask_data</span><span class="o">=</span><span class="n">mask_data</span><span class="p">,</span> <span class="n">mask_tid</span><span class="o">=</span><span class="n">mask_tid</span><span class="p">,</span>
+        <span class="n">mask_dfa</span><span class="o">=</span><span class="n">mask_dfa</span><span class="p">,</span> <span class="n">n_mask</span><span class="o">=</span><span class="n">n_mask</span><span class="p">,</span> <span class="n">bm_bytes</span><span class="o">=</span><span class="n">bm_bytes</span><span class="p">,</span> <span class="n">max_dfa</span><span class="o">=</span><span class="n">max_dfa</span><span class="p">,</span>
+        <span class="n">vocab_bytes</span><span class="o">=</span><span class="n">vocab_bytes</span><span class="p">,</span> <span class="n">vocab_offsets</span><span class="o">=</span><span class="n">vocab_offsets</span><span class="p">,</span> <span class="n">n_vocab</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">),</span>
+        <span class="n">eos_mask</span><span class="o">=</span><span class="n">eos_mask</span><span class="p">,</span> <span class="n">push_table</span><span class="o">=</span><span class="n">push_table</span><span class="p">,</span> <span class="n">n_signatures</span><span class="o">=</span><span class="n">n_signatures</span><span class="p">,</span>
+        <span class="n">n_stack_symbols</span><span class="o">=</span><span class="n">n_stack_symbols</span><span class="p">,</span> <span class="n">multiclose_k</span><span class="o">=</span><span class="n">multiclose_k</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="CLPMatcher">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CLPMatcher</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;C-accelerated lexer-parser matcher.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">compiled</span><span class="p">:</span> <span class="n">CompiledLexerParser</span><span class="p">,</span> <span class="n">mask_cache</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">template</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">&quot;CLPMatcher&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_available</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;lp_matcher.so not available&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">compiled</span><span class="o">.</span><span class="n">merged_masks</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;CLPMatcher requires a full compile (phases &gt;= 3); partial &quot;</span>
+                <span class="s2">&quot;compiles are served by the pure-Python LexerParserMatcher &quot;</span>
+                <span class="s2">&quot;(instagrammar.lexer_parser.matcher)&quot;</span><span class="p">)</span>
+        <span class="c1"># Optional complete-mask cache, keyed by exact matcher state. Pass a</span>
+        <span class="c1"># shared dict across all matchers of the SAME compiled grammar so warm</span>
+        <span class="c1"># states (e.g. in-string positions) are computed once per grammar and</span>
+        <span class="c1"># reused across every request — the steady state a throughput sweep</span>
+        <span class="c1"># measures. None disables caching.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mask_cache</span> <span class="o">=</span> <span class="n">mask_cache</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="kc">False</span>          <span class="c1"># set by fill_next_token_bitmask_complete_cached</span>
+        <span class="c1"># Phase-4 trace-signature retrieval (attached during compilation);</span>
+        <span class="c1"># used by fill_next_token_bitmask_retrieval. None when not compiled.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">compiled</span><span class="p">,</span> <span class="s2">&quot;trace_retrieval&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="c1"># C-side trace table for one-call warm+cold fills (0 when the C</span>
+        <span class="c1"># library predates it). Built once per TraceRetrieval; clones get</span>
+        <span class="c1"># the same handle. The TraceRetrieval (held above) owns its arrays.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span><span class="o">.</span><span class="n">ensure_c_table</span><span class="p">()</span>
+                         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="c1"># fill_key builds one 5-int record per config+mid BEFORE dedup:</span>
+        <span class="c1"># caps allow 2048+4096 = 6144 records = 30720 ints. 32K with margin.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">32768</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_key_ptr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">))</span>
+
+        <span class="c1"># FAST PATH: clone a template matcher. lp_matcher_create copies the whole</span>
+        <span class="c1"># immutable grammar (vocab bytes + terminal masks, ~MBs) and rebuilds the</span>
+        <span class="c1"># per-state merged-mask table into C — ~100ms+ on big schemas, paid PER</span>
+        <span class="c1"># REQUEST and GIL-bound, which serializes admission and caps serving</span>
+        <span class="c1"># throughput. A clone is a single struct memcpy that SHARES the template&#39;s</span>
+        <span class="c1"># read-only grammar arrays, so per-request creation drops to ~microseconds.</span>
+        <span class="c1"># The clone keeps a Python ref to the template so its grammar outlives it.</span>
+        <span class="k">if</span> <span class="n">template</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_clone</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">_handle</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;lp_matcher_clone failed&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_template_ref</span> <span class="o">=</span> <span class="n">template</span>          <span class="c1"># keep template (grammar) alive</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">_bm_bytes</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span>
+                <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="c1"># Flatten the grammar ONCE per compiled spec (GIL-bound ~10ms) and cache</span>
+        <span class="c1"># it on the compiled object; every subsequent matcher for the same spec</span>
+        <span class="c1"># reuses it, so per-request creation is only the C-side copy (GIL-free,</span>
+        <span class="c1"># parallel). This is the fix for serving TTFT scaling with concurrency.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_template_ref</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">compiled</span><span class="p">,</span> <span class="s1">&#39;_clp_flat&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">F</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">F</span> <span class="o">=</span> <span class="n">_flatten_grammar</span><span class="p">(</span><span class="n">compiled</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">compiled</span><span class="o">.</span><span class="n">_clp_flat</span> <span class="o">=</span> <span class="n">F</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+                <span class="k">pass</span>    <span class="c1"># frozen/slotted compiled obj -&gt; recompute (still correct)</span>
+
+        <span class="c1"># ---- Create C handle (copies the cached flat arrays into C) ----</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_create</span><span class="p">(</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_states&#39;</span><span class="p">]),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_terminals&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_trans&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_dst&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_tid&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_pop&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_push&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_start&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;trans_end&#39;</span><span class="p">]),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;accept&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;initial_state&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;initial_stack_symbol&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;dfa_n_states&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;all_dfa_trans&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;dfa_offset&#39;</span><span class="p">]),</span> <span class="n">_p_u8</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;all_dfa_accept&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;dfa_acc_offset&#39;</span><span class="p">]),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;mask_data&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;mask_tid&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;mask_dfa&#39;</span><span class="p">]),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_mask&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;bm_bytes&#39;</span><span class="p">]),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;max_dfa&#39;</span><span class="p">]),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;vocab_bytes&#39;</span><span class="p">]),</span> <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;vocab_offsets&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_vocab&#39;</span><span class="p">]),</span> <span class="n">_p_u8</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;eos_mask&#39;</span><span class="p">]),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;push_table&#39;</span><span class="p">]),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_signatures&#39;</span><span class="p">]),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;n_stack_symbols&#39;</span><span class="p">]),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="s1">&#39;multiclose_k&#39;</span><span class="p">]),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;lp_matcher_create failed&quot;</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span> <span class="o">=</span> <span class="n">F</span><span class="p">[</span><span class="s1">&#39;bm_bytes&#39;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="c1"># Precompute the ctypes pointer once. _p_u8(arr) does an attribute</span>
+        <span class="c1"># walk + ctypes.data_as call (~100ns); cache eliminates that per-step.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">))</span>
+
+<div class="viewcode-block" id="CLPMatcher.reset">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Reset parser state to initial without reallocating grammar data.&quot;&quot;&quot;</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_reset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_token</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fill bitmask + accept token. Returns (mask_view, ok).</span>
+
+<span class="sd">        `mask_view` is the matcher&#39;s internal numpy buffer — read-only as</span>
+<span class="sd">        far as callers are concerned, and overwritten on the next call.</span>
+<span class="sd">        Copy with `bytes(mask_view)` if you need a stable snapshot.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">,</span> <span class="n">token_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span>
+
+<div class="viewcode-block" id="CLPMatcher.fill_next_token_bitmask">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.fill_next_token_bitmask">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_next_token_bitmask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the matcher&#39;s internal numpy buffer (overwritten next call).&quot;&quot;&quot;</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span></div>
+
+
+<div class="viewcode-block" id="CLPMatcher.fill_next_token_bitmask_complete">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.fill_next_token_bitmask_complete">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_next_token_bitmask_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Complete (boundary-spanning) mask: sound AND complete.</span>
+
+<span class="sd">        Unlike fill_next_token_bitmask (per-terminal advance masks, which omit</span>
+<span class="sd">        BPE tokens spanning a terminal boundary such as `{&quot;` or `&quot;:`), this</span>
+<span class="sd">        admits exactly the tokens accept_token would accept — equivalent to</span>
+<span class="sd">        xGrammar/llguidance. Slower per call; use for correctness-critical</span>
+<span class="sd">        decoding (e.g. the vLLM backend). Returns the internal buffer.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask_complete</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span></div>
+
+
+<div class="viewcode-block" id="CLPMatcher.fill_next_token_bitmask_complete_cached">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.fill_next_token_bitmask_complete_cached">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_next_token_bitmask_complete_cached</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Complete mask with a per-grammar state cache (see __init__ mask_cache).</span>
+
+<span class="sd">        On a cache hit, copies the stored mask (O(bitmask_bytes)) instead of</span>
+<span class="sd">        recomputing — collapsing the expensive recurring states (string/number</span>
+<span class="sd">        interiors) to one compute per distinct state. Returns the internal</span>
+<span class="sd">        buffer (overwritten next call). Falls back to the uncached path if no</span>
+<span class="sd">        cache was provided or the state key overflows.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_truncated</span><span class="p">()</span>
+        <span class="c1"># Phase-4 path: serve DIRECTLY by retrieval over the snapshot. The</span>
+        <span class="c1"># snapshot bytes are the EXACT state -- collision-proof -- and</span>
+        <span class="c1"># TraceRetrieval caches the final mask per snapshot, so warm fills are</span>
+        <span class="c1"># one C snapshot call + a dict hit. The legacy lp_matcher_state_key</span>
+        <span class="c1"># cache layer is intentionally BYPASSED here: it folds the old</span>
+        <span class="c1"># (coarser) LP signature + top-K, a key with a documented history of</span>
+        <span class="c1"># collisions; a collision serves another state&#39;s mask, which the</span>
+        <span class="c1"># engine&#39;s own accept then rejects (vLLM: &quot;grammar rejected tokens&quot;).</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">:</span>
+                <span class="n">st</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_trace</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="n">st</span> <span class="o">==</span> <span class="mi">1</span>
+                    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span>
+                <span class="c1"># st == 0: state touches an unclassified (dead) mid</span>
+                <span class="c1"># position -&gt; Python assembly below handles it lazily</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fill_key</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span><span class="o">.</span><span class="n">_state_cache</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span><span class="o">.</span><span class="n">fill_from_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mask_cache</span>
+        <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fill_next_token_bitmask_complete</span><span class="p">()</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_state_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_ptr</span><span class="p">,</span>
+                                      <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># legacy path, no table: state too large to key -&gt; full sim</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fill_next_token_bitmask_complete</span><span class="p">()</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="kc">True</span>        <span class="c1"># for backend profiling</span>
+            <span class="k">return</span> <span class="n">hit</span>                  <span class="c1"># return cached array directly (no copy);</span>
+                                        <span class="c1"># caller reads it read-only and copies out</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">last_hit</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Cache miss: source the mask from the Phase-4 trace-signature table</span>
+        <span class="c1"># (pure retrieval, ~20-100us) when attached. The boundary-spanning</span>
+        <span class="c1"># SIMULATION fallback below is the legacy path -- after the advance-</span>
+        <span class="c1"># mask soundness fix its true cost is 6-105ms per distinct state (the</span>
+        <span class="c1"># old all-ones base had hidden the candidate delta), so it is retired</span>
+        <span class="c1"># from serving and kept only as the gates&#39; independent ground truth.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">snap</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span><span class="o">.</span><span class="n">fill_from_snapshot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">snapshot</span><span class="p">())</span>
+            <span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span>
+            <span class="k">return</span> <span class="n">snap</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_bitmask_complete</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">)</span>
+        <span class="n">snap</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">snap</span>
+        <span class="k">return</span> <span class="n">snap</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">truncated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;True when a fixed-capacity C state buffer overflowed (config</span>
+<span class="sd">        explosion): the state is incomplete and masks/accepts from it are</span>
+<span class="sd">        unreliable. Sticky until reset().&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_truncated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_truncated</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_truncated</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;matcher state truncated (config explosion -- e.g. deeply &quot;</span>
+                <span class="s2">&quot;nested ambiguous-prefix grammar); failing the request &quot;</span>
+                <span class="s2">&quot;instead of serving masks from incomplete state&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The canonical EXACT fill key: sorted, deduplicated (q, kappa) /</span>
+<span class="sd">        (t, dfa, q_dest, kappa) item records, with kappa cached on the</span>
+<span class="sd">        abstract-stack frames (the paper&#39;s online representation). Collision-</span>
+<span class="sd">        free by construction and BOUNDED under recursion -- deep repetitions</span>
+<span class="sd">        of a nesting pattern re-hit the same key.&quot;&quot;&quot;</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_ptr</span><span class="p">,</span>
+                                     <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;fill_key unavailable (no signature table) &quot;</span>
+                               <span class="s2">&quot;or key buffer overflow&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_row_into</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row_u8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;ONE-C-CALL warm serving fill: canonical key -&gt; shared per-spec</span>
+<span class="sd">        C cache -&gt; memcpy straight into the bitmask tensor row (uint8 view),</span>
+<span class="sd">        zero-padding the tail. Returns 1 hit / 0 miss / -1 truncated. On a</span>
+<span class="sd">        miss, assemble via retrieval and call fill_row_insert_into.</span>
+<span class="sd">        Prefer fill_trace_row_into, which also serves the miss in C.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_trace_row_into</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row_u8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;ONE-C-CALL COMPLETE serving fill, warm AND cold: canonical key -&gt;</span>
+<span class="sd">        shared C mask cache; on a miss the mask is assembled in C from the</span>
+<span class="sd">        phase-4 trace table (boundary/mid row ORs with per-row caches) and</span>
+<span class="sd">        inserted, all inside the same call. Returns 1 warm hit / 2 cold</span>
+<span class="sd">        (assembled + inserted) / 0 caller must fall back to the Python</span>
+<span class="sd">        retrieval path (fill_next_token_bitmask_retrieval + insert) /</span>
+<span class="sd">        -1 truncated (fail the request).&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_trace</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">,</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_row_insert_into</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mask_u8</span><span class="p">,</span> <span class="n">row_u8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cold path: insert an assembled mask into the shared C cache and</span>
+<span class="sd">        write it into the tensor row (with zero padding).&quot;&quot;&quot;</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_row_insert</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span>
+            <span class="n">mask_u8</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span>
+            <span class="n">row_u8</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Resolve the current state to its mask-cache SLOT (a stable row id:</span>
+<span class="sd">        entries are append-only). &gt;= 0 slot / -1 miss / -2 truncated. The</span>
+<span class="sd">        GPU-table serving path ships these 4-byte ids instead of mask rows.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">insert_row_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mask_u8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cold path: insert an assembled mask and return its slot (or the</span>
+<span class="sd">        slot of an identical concurrent insert). -1 if cache full.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_insert_row_slot</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span>
+            <span class="n">mask_u8</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">cache_row</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">slot</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">row_bytes</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Read a published cache row, zero-padded to row_bytes (for shipping</span>
+<span class="sd">        a row to the GPU table that Python never assembled, e.g. prewarm).&quot;&quot;&quot;</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">row_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_row</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="n">slot</span><span class="p">,</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span> <span class="n">row_bytes</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;bad mask-cache slot </span><span class="si">{</span><span class="n">slot</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">cache_count</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_cache_count</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill_next_token_bitmask_retrieval</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;COMPLETE mask by pure retrieval from the Phase-4 trace-signature</span>
+<span class="sd">        table -- no boundary-spanning simulation, no per-token vocabulary</span>
+<span class="sd">        work. The C matcher tracks kappa per abstract-stack frame; the fill</span>
+<span class="sd">        is B-row ORs over the canonical (q, kappa) item set (paper Prop. 3).</span>
+<span class="sd">        Requires the compiled grammar&#39;s trace-signature table (phase 4).</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">tr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_retrieval</span>
+        <span class="k">if</span> <span class="n">tr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">&quot;no trace_retrieval attached to this compiled grammar&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_truncated</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">:</span>
+            <span class="n">st</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_trace</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_trace_c</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bm_bytes</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span>
+        <span class="k">return</span> <span class="n">tr</span><span class="o">.</span><span class="n">fill_from_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fill_key</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step_token_complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;fill_next_token_bitmask_complete + accept_token. Returns (mask, ok).&quot;&quot;&quot;</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_step_token_complete</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_ptr</span><span class="p">,</span> <span class="n">token_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_out_mask</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">accept_token</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_token</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="n">token_id</span><span class="p">))</span>
+
+<div class="viewcode-block" id="CLPMatcher.is_terminated">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.is_terminated">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_terminated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;True if the matcher is in an accept state (complete string / EOS ok).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_is_accepting</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">state_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Exact (state, signature) cache key for the current state, as bytes.&quot;&quot;&quot;</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_state_key</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_ptr</span><span class="p">,</span>
+                                      <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">b</span><span class="s1">&#39;&#39;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_buf</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>
+
+<div class="viewcode-block" id="CLPMatcher.snapshot">
+<a class="viewcode-back" href="../../../api.html#instagrammar.CLPMatcher.snapshot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Serialize the current online state (configs + mid) for restore().&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_snap_buf&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_snap_buf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">16</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>  <span class="c1"># 16MB, lazy</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_snap_ptr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_snap_buf</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span>
+                <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">))</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_snapshot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_snap_ptr</span><span class="p">,</span>
+                                     <span class="bp">self</span><span class="o">.</span><span class="n">_snap_buf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;snapshot buffer too small&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_snap_buf</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">snap</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_restore</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_handle&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="ow">and</span> <span class="n">_available</span><span class="p">:</span>
+            <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_free</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_rows_batch</span><span class="p">(</span><span class="n">matchers</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">base_u8_2d</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;ONE ctypes call filling a whole vLLM 16-request batch: each matcher&#39;s</span>
+<span class="sd">    mask is written into base_u8_2d[indices[i]] by C (lock-free shared-cache</span>
+<span class="sd">    lookups + memcpy + zero pad). Returns the per-item status array:</span>
+<span class="sd">    1 = filled, 0 = miss (assemble + insert per request), 2 = truncated.&quot;&quot;&quot;</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">matchers</span><span class="p">)</span>
+    <span class="c1"># numpy scratch instead of a per-call ctypes Array type (cheaper under GIL)</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">((</span><span class="n">m</span><span class="o">.</span><span class="n">_handle</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matchers</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">,</span>
+                          <span class="n">count</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_rows_batch</span><span class="p">(</span>
+        <span class="n">handles</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">)),</span>
+        <span class="n">idx</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">)),</span>
+        <span class="n">n</span><span class="p">,</span>
+        <span class="n">base_u8_2d</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)),</span>
+        <span class="n">base_u8_2d</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">status</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">status</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_slots_batch</span><span class="p">(</span><span class="n">matchers</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;ONE ctypes call resolving every matcher&#39;s state to its mask-cache slot.</span>
+<span class="sd">    Returns int32 array: &gt;= 0 slot / -1 miss / -2 truncated. The GPU-table</span>
+<span class="sd">    serving path ships these ids instead of 19KB mask rows.&quot;&quot;&quot;</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">matchers</span><span class="p">)</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromiter</span><span class="p">((</span><span class="n">m</span><span class="o">.</span><span class="n">_handle</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matchers</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">,</span>
+                          <span class="n">count</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">slots</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_slots_batch</span><span class="p">(</span>
+        <span class="n">handles</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">)),</span>
+        <span class="n">n</span><span class="p">,</span>
+        <span class="n">slots</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int32</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">slots</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prewarm_cache</span><span class="p">(</span><span class="n">matcher</span><span class="p">,</span> <span class="n">max_states</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100000</span><span class="p">,</span> <span class="n">rest_cap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
+                  <span class="n">budget</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2_000_000</span><span class="p">,</span> <span class="n">time_limit_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Best-effort BFS pre-warm of the (state, signature) graph: compute+cache</span>
+<span class="sd">    the COMPLETE mask for as many reachable states as possible within the time/</span>
+<span class="sd">    accept budget, so serving hits the cache (cold fills move to load = GCT).</span>
+
+<span class="sd">    LIMITATION: for adversarial RECURSIVE grammars the reachable (state, sig,</span>
+<span class="sd">    top-K) space is large and each new state costs a cold complete-fill, so a</span>
+<span class="sd">    full prewarm is intractable. Hence the hard `time_limit_s` / `budget` caps —</span>
+<span class="sd">    this warms the common (shallow) states and any state still missed simply</span>
+<span class="sd">    takes one cold fill at runtime (correct, just not pre-paid). For non-recursive</span>
+<span class="sd">    schemas the space is small and this completes fully.</span>
+
+<span class="sd">    From each state we try the BOUNDARY-CROSSING tokens (complete minus fast</span>
+<span class="sd">    mask — the few that change parser state) plus up to `rest_cap` in-terminal</span>
+<span class="sd">    tokens. `matcher` must share the mask_cache to be populated. Returns states cached.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_time</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">matcher</span><span class="p">,</span> <span class="s2">&quot;_mask_cache&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="n">matcher</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+    <span class="n">start_key</span> <span class="o">=</span> <span class="n">matcher</span><span class="o">.</span><span class="n">state_key</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">start_key</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="n">_time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">+</span> <span class="n">time_limit_s</span>
+    <span class="n">to_visit</span> <span class="o">=</span> <span class="p">{</span><span class="n">start_key</span><span class="p">:</span> <span class="n">matcher</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()}</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">spent</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">explore_ids</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="k">nonlocal</span> <span class="n">spent</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">spent</span> <span class="o">&gt;=</span> <span class="n">budget</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">spent</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">matcher</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">snap</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">matcher</span><span class="o">.</span><span class="n">accept_token</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">)):</span>
+                <span class="n">sk</span> <span class="o">=</span> <span class="n">matcher</span><span class="o">.</span><span class="n">state_key</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">sk</span> <span class="ow">and</span> <span class="n">sk</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">done</span> <span class="ow">and</span> <span class="n">sk</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">to_visit</span><span class="p">:</span>
+                    <span class="n">to_visit</span><span class="p">[</span><span class="n">sk</span><span class="p">]</span> <span class="o">=</span> <span class="n">matcher</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+
+    <span class="k">while</span> <span class="p">(</span><span class="n">to_visit</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">done</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">max_states</span> <span class="ow">and</span> <span class="n">spent</span> <span class="o">&lt;</span> <span class="n">budget</span>
+           <span class="ow">and</span> <span class="n">_time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="p">):</span>
+        <span class="n">key</span><span class="p">,</span> <span class="n">snap</span> <span class="o">=</span> <span class="n">to_visit</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">done</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">done</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="n">matcher</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">snap</span><span class="p">)</span>
+        <span class="n">complete</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+            <span class="n">matcher</span><span class="o">.</span><span class="n">fill_next_token_bitmask_complete_cached</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">matcher</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">snap</span><span class="p">)</span>
+        <span class="n">fast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">matcher</span><span class="o">.</span><span class="n">fill_next_token_bitmask</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">cb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unpackbits</span><span class="p">(</span><span class="n">complete</span><span class="p">,</span> <span class="n">bitorder</span><span class="o">=</span><span class="s2">&quot;little&quot;</span><span class="p">)</span>
+        <span class="n">fb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unpackbits</span><span class="p">(</span><span class="n">fast</span><span class="p">[:</span><span class="n">complete</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">bitorder</span><span class="o">=</span><span class="s2">&quot;little&quot;</span><span class="p">)</span>
+        <span class="n">explore_ids</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">cb</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">fb</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>        <span class="c1"># boundary crossers</span>
+        <span class="n">explore_ids</span><span class="p">(</span><span class="n">snap</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">cb</span> <span class="o">&amp;</span> <span class="n">fb</span><span class="p">)[</span><span class="mi">0</span><span class="p">][:</span><span class="n">rest_cap</span><span class="p">])</span>   <span class="c1"># in-terminal sample</span>
+    <span class="n">matcher</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">done</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_bitmask_batch</span><span class="p">(</span><span class="n">matchers</span><span class="p">,</span> <span class="n">out_bytes_2d</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fill bitmasks for `matchers` (list of CLPMatcher) into `out_bytes_2d`,</span>
+<span class="sd">    a contiguous numpy uint8 array of shape (B, bm_bytes). One ctypes call.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_available</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;lp_matcher.so not available&quot;</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">matchers</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">B</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">bm_bytes</span> <span class="o">=</span> <span class="n">matchers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">_bm_bytes</span>
+    <span class="n">HandleArr</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span> <span class="o">*</span> <span class="n">B</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="n">HandleArr</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">_handle</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matchers</span><span class="p">])</span>
+    <span class="n">out_ptr</span> <span class="o">=</span> <span class="n">out_bytes_2d</span><span class="o">.</span><span class="n">ctypes</span><span class="o">.</span><span class="n">data_as</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_uint8</span><span class="p">))</span>
+    <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_fill_batch</span><span class="p">(</span><span class="n">handles</span><span class="p">,</span> <span class="n">out_ptr</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">bm_bytes</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">accept_token_batch</span><span class="p">(</span><span class="n">matchers</span><span class="p">,</span> <span class="n">token_ids</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Accept token_ids[b] for matchers[b]; pass -1 to skip a row.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_available</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;lp_matcher.so not available&quot;</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">matchers</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">B</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">HandleArr</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span> <span class="o">*</span> <span class="n">B</span>
+    <span class="n">handles</span> <span class="o">=</span> <span class="n">HandleArr</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">_handle</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matchers</span><span class="p">])</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span> <span class="o">*</span> <span class="n">B</span><span class="p">)(</span><span class="o">*</span><span class="n">token_ids</span><span class="p">)</span>
+    <span class="n">_lib</span><span class="o">.</span><span class="n">lp_matcher_accept_batch</span><span class="p">(</span><span class="n">handles</span><span class="p">,</span> <span class="n">arr</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_terminal_bitmasks_c</span><span class="p">(</span><span class="n">terminal_set</span><span class="p">,</span> <span class="n">vocab</span><span class="p">,</span> <span class="n">bitmask_bytes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;C-accelerated terminal bitmask computation.</span>
+
+<span class="sd">    Returns (advance_masks, complete_masks) dicts keyed by</span>
+<span class="sd">    (terminal_id, dfa_state), same as the Python version.</span>
+<span class="sd">    Returns None if C library is not available.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_available</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
+
+    <span class="c1"># Flatten vocab into contiguous byte buffer + offsets</span>
+    <span class="n">all_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
+    <span class="n">vocab_bytes_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">all_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">if</span> <span class="n">all_bytes</span> \
+        <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">vocab_offsets_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">vocab_size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tb</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+        <span class="n">vocab_offsets_np</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
+        <span class="n">pos</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tb</span><span class="p">)</span>
+    <span class="n">vocab_offsets_np</span><span class="p">[</span><span class="n">vocab_size</span><span class="p">]</span> <span class="o">=</span> <span class="n">pos</span>
+
+    <span class="n">advance</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">complete</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># Per-compilation intern pool: identical mask payloads share storage.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.compiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">_intern_mask</span>
+    <span class="n">pool</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">terminal</span> <span class="ow">in</span> <span class="n">terminal_set</span><span class="p">:</span>
+        <span class="n">dfa</span> <span class="o">=</span> <span class="n">terminal</span><span class="o">.</span><span class="n">dfa</span>
+        <span class="n">n_states</span> <span class="o">=</span> <span class="n">dfa</span><span class="o">.</span><span class="n">n_states</span>
+
+        <span class="c1"># Flatten DFA transition table</span>
+        <span class="n">dfa_trans_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dfa</span><span class="o">.</span><span class="n">trans</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+
+        <span class="c1"># Flatten accept states</span>
+        <span class="n">dfa_accept_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">dfa</span><span class="o">.</span><span class="n">accept_states</span><span class="p">:</span>
+            <span class="n">dfa_accept_np</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="c1"># Aliveness: states from which an accept state is still reachable.</span>
+        <span class="c1"># Complement-built DFAs (e.g. UNKNOWN_KEY) contain dead-but-looping</span>
+        <span class="c1"># sink states; an advance bit must require an ALIVE final state or</span>
+        <span class="c1"># the masks go unsound (all-ones) at those positions.</span>
+        <span class="n">alive</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">dfa</span><span class="o">.</span><span class="n">accept_states</span><span class="p">)</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">while</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_states</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">alive</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="n">dfa</span><span class="o">.</span><span class="n">trans</span><span class="p">[</span><span class="n">s</span> <span class="o">*</span> <span class="mi">256</span><span class="p">:(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">256</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">ns</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">ns</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">ns</span> <span class="ow">in</span> <span class="n">alive</span><span class="p">:</span>
+                        <span class="n">alive</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+                        <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">break</span>
+        <span class="n">dfa_alive_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">alive</span><span class="p">:</span>
+            <span class="n">dfa_alive_np</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+        <span class="c1"># Allocate output buffers (zeroed)</span>
+        <span class="n">adv_out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span> <span class="o">*</span> <span class="n">bitmask_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="n">cmp_out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_states</span> <span class="o">*</span> <span class="n">bitmask_bytes</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+
+        <span class="n">_lib</span><span class="o">.</span><span class="n">lp_compute_terminal_bitmasks</span><span class="p">(</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">dfa_trans_np</span><span class="p">),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">dfa_accept_np</span><span class="p">),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">dfa_alive_np</span><span class="p">),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">n_states</span><span class="p">),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">vocab_bytes_np</span><span class="p">),</span>
+            <span class="n">_p_int</span><span class="p">(</span><span class="n">vocab_offsets_np</span><span class="p">),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">),</span>
+            <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">(</span><span class="n">bitmask_bytes</span><span class="p">),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">adv_out</span><span class="p">),</span>
+            <span class="n">_p_u8</span><span class="p">(</span><span class="n">cmp_out</span><span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Extract non-zero masks into dicts (interned by content)</span>
+        <span class="k">for</span> <span class="n">s0</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_states</span><span class="p">):</span>
+            <span class="n">off</span> <span class="o">=</span> <span class="n">s0</span> <span class="o">*</span> <span class="n">bitmask_bytes</span>
+            <span class="n">adv_slice</span> <span class="o">=</span> <span class="n">adv_out</span><span class="p">[</span><span class="n">off</span><span class="p">:</span><span class="n">off</span> <span class="o">+</span> <span class="n">bitmask_bytes</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">adv_slice</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="n">advance</span><span class="p">[(</span><span class="n">terminal</span><span class="o">.</span><span class="n">terminal_id</span><span class="p">,</span> <span class="n">s0</span><span class="p">)]</span> <span class="o">=</span> <span class="n">_intern_mask</span><span class="p">(</span>
+                    <span class="n">pool</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">adv_slice</span><span class="p">))</span>
+            <span class="n">cmp_slice</span> <span class="o">=</span> <span class="n">cmp_out</span><span class="p">[</span><span class="n">off</span><span class="p">:</span><span class="n">off</span> <span class="o">+</span> <span class="n">bitmask_bytes</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">cmp_slice</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+                <span class="n">complete</span><span class="p">[(</span><span class="n">terminal</span><span class="o">.</span><span class="n">terminal_id</span><span class="p">,</span> <span class="n">s0</span><span class="p">)]</span> <span class="o">=</span> <span class="n">_intern_mask</span><span class="p">(</span>
+                    <span class="n">pool</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">cmp_slice</span><span class="p">))</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.compiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">TerminalBitmasks</span>
+    <span class="k">return</span> <span class="n">TerminalBitmasks</span><span class="p">(</span>
+        <span class="n">advance_masks</span><span class="o">=</span><span class="n">advance</span><span class="p">,</span>
+        <span class="n">complete_masks</span><span class="o">=</span><span class="n">complete</span><span class="p">,</span>
+        <span class="n">bitmask_bytes</span><span class="o">=</span><span class="n">bitmask_bytes</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, The InstaGrammar authors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
